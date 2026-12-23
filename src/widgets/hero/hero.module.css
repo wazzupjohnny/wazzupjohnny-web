@@ -6,7 +6,7 @@
   background: var(--color-yellow);
 }
 
-/* Строка едет за головой, а имя стоит перед ней: так появляется глубина. */
+/* Строка едет за головой */
 .ticker {
   --marquee-duration: 60s;
 
@@ -18,7 +18,7 @@
   line-height: 1.6;
 }
 
-/* Снимок обрезан слева и сверху, поэтому прижат к краям экрана. */
+/* Фото обрезано слева и сверху, поэтому прижато к краям */
 .portrait {
   position: absolute;
   top: 0;
@@ -26,7 +26,12 @@
   width: clamp(26rem, 45vw, 46rem);
   max-width: none;
   height: auto;
-  animation: enter 1s var(--ease-out) both;
+  transform-origin: left bottom;
+
+  /* Качается только влево, справа видно срез фото */
+  animation:
+    enter 1s var(--ease-out) both,
+    sway 3.5s 1s ease-in-out infinite alternate;
 }
 
 .content {
@@ -73,6 +78,12 @@
   }
 }
 
+@keyframes sway {
+  to {
+    rotate: -2deg;
+  }
+}
+
 @keyframes rise {
   from {
     opacity: 0;
@@ -86,7 +97,7 @@
   }
 
   .portrait {
-    width: 88vw;
+    width: 78vw;
   }
 
   .ticker {
@@ -94,7 +105,7 @@
   }
 
   .content {
-    margin-top: 112vw;
+    margin-top: 95vw;
     padding-block: 2rem 3rem;
     background: var(--color-yellow);
   }
