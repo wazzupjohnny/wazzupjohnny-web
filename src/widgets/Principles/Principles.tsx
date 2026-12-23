@@ -17,6 +17,7 @@ export function Principles({ principles }: PrinciplesProps) {
         {principles.map(({ title, text, link }) => (
           <li key={title} className={clsx(styles.item, 'reveal')}>
             <h3 className={styles.title}>{title}</h3>
+
             <div>
               <p className={styles.text}>{text}</p>
               {link && (

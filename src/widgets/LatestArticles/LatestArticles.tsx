@@ -19,7 +19,7 @@ export function LatestArticles({ articles }: LatestArticlesProps) {
       lead="Пишу то, чего самому не хватало, когда разбирался"
       action={
         <Link className={styles.all} href={ROUTES.articles}>
-          Все статьи
+          {'Все статьи'}
         </Link>
       }
     >

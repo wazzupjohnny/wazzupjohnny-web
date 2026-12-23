@@ -17,7 +17,7 @@ export function FeaturedProjects({ projects }: FeaturedProjectsProps) {
       title="Избранные работы"
       action={
         <Link className={styles.all} href={ROUTES.projects}>
-          Все проекты
+          {'Все проекты'}
         </Link>
       }
     >
@@ -30,10 +30,14 @@ export function FeaturedProjects({ projects }: FeaturedProjectsProps) {
           >
             <div className={styles.text}>
               <h3 className={styles.title}>{project.title}</h3>
+
               <p className={styles.description}>{project.description}</p>
+
               <TagList tags={project.technologies} label="Технологии" />
+
               <ProjectLinks {...project} />
             </div>
+
             {project.coverUrl && (
               <ProjectCover className={styles.cover} url={project.coverUrl} />
             )}

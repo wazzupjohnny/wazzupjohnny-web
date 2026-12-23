@@ -24,7 +24,9 @@ export function OffScreen({ hobbies }: OffScreenProps) {
               {...PHOTO_SIZE}
             />
             <h3 className={styles.title}>{title}</h3>
+
             <p>{text}</p>
+
             {link && (
               <a
                 className={styles.link}

@@ -28,10 +28,12 @@ export function SiteFooter() {
         {hasContacts && (
           <>
             <h2 className={styles.title}>Напишите мне</h2>
+
             <div className={styles.email}>
               <a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a>
               <CopyButton value={AUTHOR.email} label="Скопировать адрес" />
             </div>
+
             <ul className={styles.links}>
               {CONTACT_LINKS.map(({ label, href }) => (
                 <li key={href}>
@@ -43,9 +45,11 @@ export function SiteFooter() {
             </ul>
           </>
         )}
+
         <p className={styles.source}>
           Исходный код сайта открыт <a href={SITE.sourceUrl}>на GitHub</a>
         </p>
+
         {hasContacts && <Image className={styles.cat} src={pixelCat} alt="" />}
       </Container>
     </footer>

@@ -34,6 +34,7 @@ export function SiteHeader() {
           />
           <span className={styles.name}>{AUTHOR.name}</span>
         </Link>
+
         <nav aria-label="Основная навигация">
           <ul className={styles.links}>
             {NAVIGATION.map(({ label, href }) => (
