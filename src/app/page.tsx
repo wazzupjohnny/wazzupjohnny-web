@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import { getArticles } from '@/entities/article';
+import { getHobbies } from '@/entities/hobby';
 import { getPrinciples } from '@/entities/principle';
 import { getPopularTechnologies, getProjects } from '@/entities/project';
 import { TechPlayground } from '@/features/tech-playground';
@@ -14,16 +15,17 @@ import { OffScreen } from '@/widgets/off-screen';
 import { Principles } from '@/widgets/principles';
 import { Stats } from '@/widgets/stats';
 
-/** В «яму» попадает всё, что было хотя бы в двух проектах. */
+/** Сколько раз технология должна встретиться, чтобы попасть в песочницу */
 const MIN_TECHNOLOGY_USAGE = 2;
 
 export const metadata: Metadata = { alternates: { canonical: ROUTES.home } };
 
 export default async function HomePage() {
-  const [projects, articles, principles] = await Promise.all([
+  const [projects, articles, principles, hobbies] = await Promise.all([
     getProjects(),
     getArticles(),
     getPrinciples(),
+    getHobbies(),
   ]);
 
   const stats = [
@@ -59,7 +61,7 @@ export default async function HomePage() {
       <LatestArticles articles={articles} />
       {principles.length > 0 && <Principles principles={principles} />}
       <Background />
-      <OffScreen />
+      {hobbies.length > 0 && <OffScreen hobbies={hobbies} />}
     </>
   );
 }

@@ -1,17 +1,28 @@
 import Image from 'next/image';
 
+import type { Hobby } from '@/entities/hobby';
 import { Section } from '@/shared/ui';
 
-import { SNAPSHOTS } from './off-screen.data';
 import styles from './off-screen.module.css';
 
-export function OffScreen() {
+const PHOTO_SIZE = { width: 800, height: 1000 } as const;
+
+interface OffScreenProps {
+  hobbies: readonly Hobby[];
+}
+
+export function OffScreen({ hobbies }: OffScreenProps) {
   return (
     <Section title="Когда закрываю ноутбук" tone="ink">
       <ul className={styles.board}>
-        {SNAPSHOTS.map(({ title, text, image, alt, link }) => (
-          <li key={title} className={styles.snapshot}>
-            <Image className={styles.photo} src={image} alt={alt} />
+        {hobbies.map(({ title, text, imageUrl, imageAlt, link }) => (
+          <li key={imageUrl} className={styles.snapshot}>
+            <Image
+              className={styles.photo}
+              src={imageUrl}
+              alt={imageAlt}
+              {...PHOTO_SIZE}
+            />
             <h3 className={styles.title}>{title}</h3>
             <p>{text}</p>
             {link && (
