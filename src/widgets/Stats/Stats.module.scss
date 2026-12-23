@@ -1,0 +1,30 @@
+@use '@/shared/styles' as *;
+
+.stats {
+  background: $color-ink;
+  color: $color-paper;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+
+  @include down(mobile) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.item {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.value {
+  color: $color-yellow;
+  font-family: $font-heading;
+  font-size: $font-size-number;
+  line-height: 1.1;
+}

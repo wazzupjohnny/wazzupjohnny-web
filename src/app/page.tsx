@@ -7,13 +7,13 @@ import { getPopularTechnologies, getProjects } from '@/entities/project';
 import { TechPlayground } from '@/features/tech-playground';
 import { AUTHOR, ROUTES, SITE, SOCIAL_LINKS } from '@/shared/config';
 import { JsonLd, Section } from '@/shared/ui';
-import { Background } from '@/widgets/background';
-import { FeaturedProjects } from '@/widgets/featured-projects';
-import { Hero } from '@/widgets/hero';
-import { LatestArticles } from '@/widgets/latest-articles';
-import { OffScreen } from '@/widgets/off-screen';
-import { Principles } from '@/widgets/principles';
-import { Stats } from '@/widgets/stats';
+import { Background } from '@/widgets/Background';
+import { FeaturedProjects } from '@/widgets/FeaturedProjects';
+import { Hero } from '@/widgets/Hero';
+import { LatestArticles } from '@/widgets/LatestArticles';
+import { OffScreen } from '@/widgets/OffScreen';
+import { Principles } from '@/widgets/Principles';
+import { Stats } from '@/widgets/Stats';
 
 /** Сколько раз технология должна встретиться, чтобы попасть в песочницу */
 const MIN_TECHNOLOGY_USAGE = 2;

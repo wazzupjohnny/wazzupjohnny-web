@@ -1,0 +1,35 @@
+@use '@/shared/styles' as *;
+
+.content {
+  padding-block: clamp(2rem, 5vw, 4rem) $section-space;
+}
+
+.row {
+  @include highlight-row;
+
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem) clamp(0rem, 2vw, 1.5rem);
+  border-top: $border-ink;
+
+  a {
+    @include tap-target;
+
+    font-size: $font-size-contact;
+    font-weight: $font-weight-bold;
+    overflow-wrap: anywhere;
+  }
+
+  @include down(mobile) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}

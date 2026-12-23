@@ -1,0 +1,53 @@
+@use '@/shared/styles' as *;
+
+.item {
+  @include highlight-row;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 0.5rem 1.5rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem) clamp(0rem, 2vw, 1.5rem);
+  border-top: $border-ink;
+
+  &:focus-within {
+    background-size: 100% 100%;
+  }
+
+  @include down(mobile) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  padding-top: 0.25rem;
+  font-size: $font-size-small;
+
+  @include down(mobile) {
+    flex-direction: row;
+    gap: 1rem;
+  }
+}
+
+.title {
+  font-size: $font-size-list-title;
+  line-height: 1.25;
+}
+
+.link {
+  text-decoration: none;
+
+  // Кликается вся строка
+  &::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+}
+
+.description {
+  max-width: 65ch;
+  margin-top: 0.625rem;
+}

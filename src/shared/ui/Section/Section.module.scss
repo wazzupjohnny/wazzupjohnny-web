@@ -1,0 +1,43 @@
+@use '@/shared/styles' as *;
+
+.section {
+  padding-block: $section-space;
+}
+
+.paper {
+  background: $color-paper;
+}
+
+.yellow {
+  background: $color-yellow;
+}
+
+.blue {
+  background: $color-blue;
+  color: $color-paper;
+}
+
+.ink {
+  background: $color-ink;
+  color: $color-paper;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(2rem, 5vw, 4.5rem);
+}
+
+.title {
+  font-size: $font-size-h2;
+}
+
+.lead {
+  max-width: 52ch;
+  margin-top: 1rem;
+  font-size: $font-size-lead;
+  line-height: 1.5;
+}

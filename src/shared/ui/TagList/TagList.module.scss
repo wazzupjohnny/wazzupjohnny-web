@@ -1,0 +1,14 @@
+@use '@/shared/styles' as *;
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  font-size: $font-size-xs;
+
+  li {
+    padding: 0.1875rem 0.75rem;
+    border: 1px solid currentcolor;
+    border-radius: $radius-control;
+  }
+}

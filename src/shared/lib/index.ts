@@ -1,3 +1,3 @@
-export { formatDate } from './format-date';
+export { formatDate } from './formatDate';
 export { pluralize, type PluralForms } from './pluralize';
-export { getAriaCurrent } from './get-aria-current';
+export { getAriaCurrent } from './getAriaCurrent';

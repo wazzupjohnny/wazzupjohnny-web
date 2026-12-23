@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { ROUTES } from '@/shared/config';
 import { ButtonLink, PageHeader } from '@/shared/ui';
 
-import styles from './not-found.module.css';
+import styles from './not-found.module.scss';
 
 export const metadata: Metadata = { title: 'Страница не найдена' };
 

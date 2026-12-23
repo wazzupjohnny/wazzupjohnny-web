@@ -1,1 +1,1 @@
-export { TechPlayground } from './ui/tech-playground';
+export { TechPlayground } from './ui/TechPlayground';

@@ -1,0 +1,8 @@
+@use '@/shared/styles' as *;
+
+.container {
+  width: 100%;
+  max-width: calc($content-width + 2 * $gutter);
+  margin-inline: auto;
+  padding-inline: $gutter;
+}

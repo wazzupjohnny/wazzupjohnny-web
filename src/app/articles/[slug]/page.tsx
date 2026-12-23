@@ -5,9 +5,9 @@ import { ArticleList, getArticle, getArticles } from '@/entities/article';
 import { AUTHOR, ROUTES, SITE } from '@/shared/config';
 import { formatDate } from '@/shared/lib';
 import { Container, JsonLd, Section } from '@/shared/ui';
-import { Markdown } from '@/shared/ui/markdown';
+import { Markdown } from '@/shared/ui/Markdown';
 
-import styles from './page.module.css';
+import styles from './page.module.scss';
 
 const MORE_ARTICLES_COUNT = 3;
 

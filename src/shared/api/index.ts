@@ -1,3 +1,3 @@
-export { baseApi } from './base-api';
+export { baseApi } from './baseApi';
 export { ENDPOINTS } from './endpoints';
-export { fetchStatic } from './fetch-static';
+export { fetchStatic } from './fetchStatic';

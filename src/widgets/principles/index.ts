@@ -1,1 +1,1 @@
-export { Principles } from './principles';
+export { Principles } from './Principles';

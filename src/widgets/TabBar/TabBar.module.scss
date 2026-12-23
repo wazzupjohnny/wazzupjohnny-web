@@ -1,0 +1,57 @@
+@use '@/shared/styles' as *;
+
+.nav {
+  display: none;
+
+  // Между кнопками можно нажимать на страницу
+  @include down(mobile) {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    gap: clamp(1rem, 7.5vw, 1.875rem);
+    padding: 0 1rem var(--tab-bar-offset);
+    pointer-events: none;
+
+    // Фикс для Safari при скролле
+    transform: translateZ(0);
+  }
+}
+
+.island {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: $radius-control;
+  background: $color-ink;
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 28%);
+  pointer-events: auto;
+}
+
+.tab {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: $radius-control;
+  color: $color-text-muted-on-ink;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 0.2s,
+    scale 0.2s $ease-out;
+
+  &:active {
+    scale: 0.9;
+  }
+
+  &[aria-current] {
+    color: $color-yellow;
+  }
+
+  &:focus-visible {
+    outline-color: $color-yellow;
+    outline-offset: -3px;
+  }
+}

@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { AUTHOR, CONTACT_LINKS, ROUTES } from '@/shared/config';
 import { Container, CopyButton, PageHeader } from '@/shared/ui';
 
-import styles from './page.module.css';
+import styles from './page.module.scss';
 
 const TITLE = 'Контакты';
 const DESCRIPTION = 'Есть проект, ищете фронтендера или просто хотите поболтать? Пишите!';

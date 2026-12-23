@@ -1,0 +1,69 @@
+@use 'sass:map';
+@use 'variables' as *;
+
+$breakpoints: (
+  phone: 34rem,
+  mobile: 45rem,
+  tablet: 56rem,
+  laptop: 60rem,
+  desktop: 64rem,
+);
+
+@function breakpoint($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error 'Нет брейкпоинта #{$name}, есть: #{map.keys($breakpoints)}';
+  }
+
+  @return map.get($breakpoints, $name);
+}
+
+// Экран не шире брейкпоинта
+@mixin down($name) {
+  @media (max-width: breakpoint($name)) {
+    @content;
+  }
+}
+
+// Экран шире брейкпоинта
+@mixin up($name) {
+  @media (min-width: breakpoint($name) + 0.0625rem) {
+    @content;
+  }
+}
+
+// На телефоне :hover залипает после нажатия
+@mixin hover {
+  @media (hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+// Анимация, которая идёт вместе со скроллом
+@mixin scroll-animation($name, $range) {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: $name linear both;
+      animation-timeline: view();
+      animation-range: $range;
+    }
+  }
+}
+
+// Чтобы в ссылку было легко попасть пальцем
+@mixin tap-target {
+  display: inline-flex;
+  align-items: center;
+  min-height: $tap-size;
+}
+
+// При наведении строка заливается жёлтым снизу вверх
+@mixin highlight-row {
+  background: linear-gradient($color-yellow 0 0) bottom / 100% 0 no-repeat;
+  transition: background-size 0.35s $ease-out;
+
+  &:hover {
+    background-size: 100% 100%;
+  }
+}

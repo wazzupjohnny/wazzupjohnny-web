@@ -1,0 +1,80 @@
+@use '@/shared/styles' as *;
+
+.header {
+  background: $color-yellow;
+}
+
+.headerInner {
+  max-width: 68rem;
+  padding-block: 1.5rem clamp(2.5rem, 6vw, 5rem);
+}
+
+.back {
+  @include tap-target;
+
+  font-weight: $font-weight-bold;
+}
+
+.title {
+  margin-top: 1.5rem;
+  font-size: $font-size-article-title;
+  overflow-wrap: break-word;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.body {
+  max-width: 55rem;
+  padding-block: clamp(2.5rem, 5vw, 4rem) 0;
+}
+
+.sources {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: $border-ink;
+
+  h2 {
+    margin-bottom: 0.75rem;
+    font-size: $font-size-large;
+  }
+
+  li {
+    padding-block: 0.375rem;
+  }
+
+  a {
+    color: $color-link;
+  }
+}
+
+// Полоса прочтения
+.progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 11;
+  height: 5px;
+  background: $color-yellow;
+  transform: scaleX(0);
+  transform-origin: left;
+
+  // На телефоне нет шапки, жёлтую полосу на белом не видно
+  @include down(mobile) {
+    background: $color-ink;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    animation: read linear;
+    animation-timeline: scroll();
+  }
+}
+
+@keyframes read {
+  to {
+    transform: scaleX(1);
+  }
+}

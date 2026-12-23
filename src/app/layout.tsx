@@ -4,12 +4,12 @@ import type { ReactNode } from 'react';
 
 import { ConsoleCat } from '@/features/console-cat';
 import { AUTHOR, SITE } from '@/shared/config';
-import { SiteFooter } from '@/widgets/site-footer';
-import { SiteHeader } from '@/widgets/site-header';
-import { TabBar } from '@/widgets/tab-bar';
+import { SiteFooter } from '@/widgets/SiteFooter';
+import { SiteHeader } from '@/widgets/SiteHeader';
+import { TabBar } from '@/widgets/TabBar';
 
-import { StoreProvider } from './_providers/store-provider';
-import './globals.css';
+import { StoreProvider } from './_providers/StoreProvider';
+import './globals.scss';
 
 const headingFont = Dela_Gothic_One({
   weight: '400',

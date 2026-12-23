@@ -1,0 +1,92 @@
+@use '@/shared/styles' as *;
+
+.footer {
+  position: relative;
+  margin-top: auto;
+  overflow: hidden;
+  background: $color-ink;
+  color: $color-paper;
+}
+
+.marquee {
+  --marquee-duration: 30s;
+
+  padding-block: 1rem;
+  background: $color-yellow;
+  color: $color-ink;
+  font-family: $font-heading;
+  font-size: $font-size-marquee;
+}
+
+.inner {
+  position: relative;
+  padding-block: clamp(3.5rem, 8vw, 7rem) calc(2.5rem + var(--tab-bar-clearance));
+}
+
+.compact {
+  padding-block: 2.5rem calc(2.5rem + var(--tab-bar-clearance));
+
+  .source {
+    margin-top: 0;
+  }
+}
+
+.title {
+  max-width: 14ch;
+  font-size: $font-size-h2;
+}
+
+.email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-block: 2rem 2.5rem;
+
+  a {
+    color: $color-yellow;
+    font-size: $font-size-email;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+
+  a {
+    @include tap-target;
+
+    &:hover {
+      color: $color-yellow;
+    }
+  }
+}
+
+.source {
+  margin-top: 3rem;
+  color: $color-text-muted-on-ink;
+  font-size: $font-size-small;
+}
+
+.cat {
+  position: absolute;
+  right: $gutter;
+  bottom: 0;
+  width: clamp(12rem, 26vw, 22rem);
+  height: auto;
+
+  @include scroll-animation(peek, entry 20% entry 100%);
+
+  @include down(laptop) {
+    display: none;
+  }
+}
+
+@keyframes peek {
+  from {
+    transform: translateY(90%);
+  }
+}

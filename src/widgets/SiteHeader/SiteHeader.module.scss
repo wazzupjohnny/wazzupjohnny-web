@@ -1,0 +1,66 @@
+@use '@/shared/styles' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: $color-ink;
+  color: $color-paper;
+
+  a {
+    @include tap-target;
+
+    text-decoration: none;
+  }
+
+  // На телефоне вместо шапки таббар
+  @include down(mobile) {
+    display: none;
+  }
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--header-height);
+}
+
+.brand {
+  gap: 0.75rem;
+
+  &:hover .logo {
+    transform: rotate(-12deg) scale(1.15);
+  }
+}
+
+.logo {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  transition: transform 0.4s $ease-out;
+}
+
+.name {
+  font-family: $font-heading;
+}
+
+.links {
+  display: flex;
+  gap: clamp(0.125rem, 1vw, 0.5rem);
+
+  a {
+    padding-inline: clamp(0.5rem, 1.5vw, 1rem);
+    border-radius: $radius-control;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+
+    &:hover,
+    &[aria-current] {
+      background: $color-yellow;
+      color: $color-ink;
+    }
+  }
+}

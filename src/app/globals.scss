@@ -1,0 +1,113 @@
+@use '@/shared/styles' as *;
+
+// Здесь только то, что меняется на лету, остальное в shared/styles
+:root {
+  color-scheme: light;
+
+  --header-height: 4.25rem;
+
+  // Отступы для таббара
+  --tab-bar-offset: max(env(safe-area-inset-bottom), 1rem);
+  --tab-bar-clearance: 0rem;
+
+  @include down(mobile) {
+    --header-height: 0rem;
+    --tab-bar-clearance: calc(4.5rem + var(--tab-bar-offset));
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+  text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background: $color-background;
+  color: $color-text;
+  font-family: $font-body;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: $font-heading;
+  font-weight: $font-weight-regular;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+::selection {
+  background: $color-ink;
+  color: $color-yellow;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid currentcolor;
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Блок выезжает при скролле
+.reveal {
+  @include scroll-animation(reveal, entry 0% entry 70%);
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(4rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

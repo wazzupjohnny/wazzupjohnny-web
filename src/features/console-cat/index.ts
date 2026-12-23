@@ -1,1 +1,1 @@
-export { ConsoleCat } from './ui/console-cat';
+export { ConsoleCat } from './ui/ConsoleCat';

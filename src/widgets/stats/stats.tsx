@@ -2,7 +2,7 @@ import clsx from 'clsx';
 
 import { Container } from '@/shared/ui';
 
-import styles from './stats.module.css';
+import styles from './Stats.module.scss';
 
 interface Stat {
   value: string;

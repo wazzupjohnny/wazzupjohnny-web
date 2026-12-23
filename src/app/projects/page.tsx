@@ -5,7 +5,7 @@ import { ProjectCatalog } from '@/features/project-catalog';
 import { ROUTES } from '@/shared/config';
 import { Container, PageHeader } from '@/shared/ui';
 
-import styles from './page.module.css';
+import styles from './page.module.scss';
 
 const TITLE = 'Проекты';
 const DESCRIPTION =

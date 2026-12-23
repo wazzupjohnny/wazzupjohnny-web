@@ -1,0 +1,47 @@
+@use '@/shared/styles' as *;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  &:hover .cover {
+    transform: scale(1.04) rotate(-1deg);
+  }
+}
+
+.frame {
+  margin-bottom: 1.25rem;
+  padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 3vw, 2rem) 0;
+  overflow: hidden;
+  border-radius: $radius-surface;
+  background: $color-yellow;
+}
+
+.cover {
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem 0.75rem 0 0;
+  transition: transform 0.5s $ease-out;
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.title {
+  font-size: $font-size-card-title;
+  overflow-wrap: anywhere;
+}
+
+.year {
+  color: $color-text-muted;
+}
+
+.description {
+  max-width: 60ch;
+  margin-block: 0.75rem 1rem;
+}

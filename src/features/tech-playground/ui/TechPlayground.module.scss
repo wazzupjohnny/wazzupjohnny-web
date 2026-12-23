@@ -1,0 +1,99 @@
+@use '@/shared/styles' as *;
+
+.pit {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: end;
+  gap: 0.625rem;
+  min-height: clamp(26rem, 60svh, 38rem);
+  padding: 1rem;
+  overflow: hidden;
+  border: 3px solid $color-ink;
+  border-radius: $radius-panel;
+
+  &[data-active] {
+    position: relative;
+    display: block;
+    padding: 0;
+
+    .pill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      will-change: transform;
+
+      &:active {
+        z-index: 1;
+        cursor: grabbing;
+      }
+    }
+  }
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 2em;
+  padding-inline: 0.8em;
+  border-radius: $radius-control;
+  background: $color-ink;
+  color: $color-paper;
+  font-family: $font-heading;
+  font-size: var(--size);
+  line-height: 1;
+  white-space: nowrap;
+
+  &:nth-child(4n + 2) {
+    background: $color-blue;
+  }
+
+  &:nth-child(4n + 3) {
+    background: $color-paper;
+    color: $color-ink;
+  }
+
+  &:nth-child(4n) {
+    background: $color-rust;
+  }
+
+  // На телефоне плашки поменьше
+  @include down(mobile) {
+    font-size: max(0.8125rem, var(--size) * 0.6);
+  }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+
+  @include down(mobile) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.control {
+  min-height: $control-height;
+  padding-inline: 1.5rem;
+  border: $border-ink;
+  border-radius: $radius-control;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: $font-weight-bold;
+  cursor: pointer;
+
+  @include hover {
+    background: $color-ink;
+    color: $color-yellow;
+  }
+
+  @include down(mobile) {
+    padding-inline: 0.5rem;
+  }
+}

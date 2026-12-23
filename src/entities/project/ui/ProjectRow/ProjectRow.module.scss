@@ -1,0 +1,31 @@
+@use '@/shared/styles' as *;
+
+.row {
+  @include highlight-row;
+
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr) 9rem;
+  gap: 0 1.5rem;
+  padding: 1.75rem clamp(0rem, 2vw, 1.5rem);
+  border-top: $border-ink;
+
+  @include down(mobile) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.year {
+  font-variant-numeric: tabular-nums;
+  line-height: 1.875rem;
+}
+
+.title {
+  font-size: $font-size-xl;
+  line-height: 1.875rem;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  max-width: 68ch;
+  margin-block: 0.5rem 0.875rem;
+}

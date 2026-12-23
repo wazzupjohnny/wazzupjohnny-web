@@ -4,7 +4,7 @@ import Link from 'next/link';
 import type { Principle } from '@/entities/principle';
 import { Section } from '@/shared/ui';
 
-import styles from './principles.module.css';
+import styles from './Principles.module.scss';
 
 interface PrinciplesProps {
   principles: readonly Principle[];
@@ -17,6 +17,7 @@ export function Principles({ principles }: PrinciplesProps) {
         {principles.map(({ title, text, link }) => (
           <li key={title} className={clsx(styles.item, 'reveal')}>
             <h3 className={styles.title}>{title}</h3>
+
             <div>
               <p className={styles.text}>{text}</p>
               {link && (

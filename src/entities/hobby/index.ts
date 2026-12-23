@@ -1,2 +1,2 @@
-export { getHobbies } from './api/get-hobbies';
+export { getHobbies } from './api/getHobbies';
 export type { Hobby } from './model/schema';

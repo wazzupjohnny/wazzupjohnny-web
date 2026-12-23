@@ -1,0 +1,67 @@
+// Цвета
+$color-yellow: #ffd72b;
+$color-ink: #15161a;
+$color-paper: #fff;
+$color-blue: #2f4785;
+$color-rust: #a8431a;
+
+$color-background: $color-paper;
+$color-surface: #f1f2f5;
+$color-text: $color-ink;
+$color-text-muted: #5a5d68;
+$color-text-muted-on-ink: #b4b7c2;
+$color-link: $color-blue;
+
+// Шрифты, сами файлы подключает next/font в layout.tsx
+$font-body: var(--font-body), system-ui, sans-serif;
+$font-heading: var(--font-heading), system-ui, sans-serif;
+$font-mono: var(--font-mono), monospace;
+
+$font-weight-regular: 400;
+$font-weight-bold: 600;
+
+// Кегли
+$font-size-xs: 0.875rem;
+$font-size-small: 0.9375rem;
+$font-size-article: 1.0625rem;
+$font-size-medium: 1.125rem;
+$font-size-large: 1.25rem;
+$font-size-xl: 1.375rem;
+$font-size-2xl: 1.5rem;
+$font-size-3xl: 1.625rem;
+
+// Кегли, которые тянутся вместе с экраном
+$font-size-ticker: clamp(6rem, 17vw, 16rem);
+$font-size-display: clamp(2.75rem, 7.2vw, 7rem);
+$font-size-display-compact: clamp(2.75rem, 14.5vw, 6rem);
+$font-size-number: clamp(2.75rem, 7vw, 6rem);
+$font-size-h1: clamp(2.5rem, 7vw, 5.5rem);
+$font-size-h2: clamp(2rem, 5vw, 4rem);
+$font-size-article-title: clamp(1.75rem, 4.6vw, 3.5rem);
+$font-size-featured-title: clamp(1.75rem, 3.2vw, 3rem);
+$font-size-marquee: clamp(1.5rem, 4vw, 3rem);
+$font-size-principle-title: clamp(1.375rem, 2.8vw, 2.25rem);
+$font-size-card-title: clamp(1.375rem, 2.4vw, 1.875rem);
+$font-size-email: clamp(1.25rem, 3.4vw, 2.25rem);
+$font-size-list-title: clamp(1.25rem, 2.3vw, 1.75rem);
+$font-size-contact: clamp(1.125rem, 2.6vw, 1.875rem);
+$font-size-lead: clamp(1.125rem, 1.7vw, 1.4375rem);
+
+// Размеры и отступы
+$content-width: 80rem;
+$gutter: max(
+  clamp(1rem, 5vw, 4rem),
+  env(safe-area-inset-left),
+  env(safe-area-inset-right)
+);
+$section-space: clamp(4rem, 10vw, 9rem);
+$tap-size: 2.75rem;
+$control-height: 3rem;
+
+// Рамки и скругления
+$border-ink: 2px solid $color-ink;
+$radius-control: 999px;
+$radius-surface: 1.25rem;
+$radius-panel: 2rem;
+
+$ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);

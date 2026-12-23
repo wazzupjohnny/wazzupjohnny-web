@@ -1,0 +1,32 @@
+@use '@/shared/styles' as *;
+
+.icon {
+  width: 1.875rem;
+  height: 1.875rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+  transition: transform 0.35s $ease-out;
+}
+
+.shape {
+  transition: fill 0.2s;
+}
+
+.detail {
+  transition: stroke 0.2s;
+}
+
+[aria-current] > .icon {
+  transform: scale(1.08);
+
+  .shape {
+    fill: currentcolor;
+  }
+
+  .detail {
+    stroke: $color-ink;
+  }
+}

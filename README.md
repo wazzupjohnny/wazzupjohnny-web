@@ -3,7 +3,7 @@
 Портфолио и блог фронтенд-разработчика Евгения Покалюка.
 
 **Стек:** Next.js 16 (статический экспорт), React 19, TypeScript, Redux Toolkit и RTK Query, Zod,
-CSS Modules, Vitest, Playwright.
+SCSS Modules, Vitest, Playwright.
 
 ## Запуск
 
@@ -44,7 +44,10 @@ npm run preview    # http://localhost:4173
 | `src/widgets`  | крупные блоки страниц: шапка, первый экран, стек |
 | `src/features` | каталог проектов с поиском и фильтром            |
 | `src/entities` | проект и статья: схемы, запросы, карточки        |
-| `src/shared`   | UI-компоненты, клиент API, конфигурация, утилиты |
+| `src/shared`   | UI-компоненты, стили, клиент API, утилиты        |
+
+Цвета, шрифты, кегли и отступы лежат в `src/shared/styles/_variables.scss`, брейкпоинты и миксины
+рядом в `_mixins.scss`. Подключаются одной строкой: `@use '@/shared/styles' as *;`.
 
 ## Проверки
 

@@ -1,2 +1,2 @@
-export { projectFilterSlice } from './model/project-filter-slice';
-export { ProjectCatalog } from './ui/project-catalog';
+export { projectFilterSlice } from './model/projectFilterSlice';
+export { ProjectCatalog } from './ui/ProjectCatalog';

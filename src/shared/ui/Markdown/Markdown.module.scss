@@ -1,0 +1,63 @@
+@use '@/shared/styles' as *;
+
+.markdown {
+  font-size: $font-size-article;
+  line-height: 1.7;
+
+  > * + * {
+    margin-top: 1.25em;
+  }
+
+  h2 {
+    margin-top: 2.25em;
+    font-size: $font-size-3xl;
+  }
+
+  h3 {
+    margin-top: 1.75em;
+    font-size: $font-size-large;
+  }
+
+  :is(ul, ol) {
+    padding-left: 1.375rem;
+    list-style: revert;
+  }
+
+  li + li {
+    margin-top: 0.5em;
+  }
+
+  a {
+    color: $color-link;
+  }
+
+  blockquote {
+    padding: 1rem 1.25rem;
+    border-radius: $radius-surface;
+    background: $color-yellow;
+
+    a {
+      color: inherit;
+      font-weight: $font-weight-bold;
+    }
+  }
+
+  code {
+    font-family: $font-mono;
+    font-size: 0.875em;
+  }
+
+  :not(pre) > code {
+    padding: 0.125em 0.375em;
+    border-radius: 0.25rem;
+    background: $color-surface;
+    overflow-wrap: anywhere;
+  }
+
+  pre {
+    padding: 1.25rem;
+    overflow-x: auto;
+    border-radius: $radius-surface;
+    line-height: 1.6;
+  }
+}

@@ -1,0 +1,29 @@
+@use '@/shared/styles' as *;
+
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 1rem clamp(1.5rem, 5vw, 5rem);
+  padding-block: clamp(1.75rem, 4vw, 3rem);
+  border-top: 2px solid rgb(255 255 255 / 35%);
+
+  @include down(mobile) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.title {
+  font-size: $font-size-principle-title;
+}
+
+.text {
+  font-size: $font-size-medium;
+}
+
+.link {
+  @include tap-target;
+
+  margin-top: 0.5rem;
+  color: $color-yellow;
+  font-weight: $font-weight-bold;
+}

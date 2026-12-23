@@ -1,0 +1,19 @@
+@use '@/shared/styles' as *;
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: start;
+  gap: 0 1.25rem;
+
+  a {
+    @include tap-target;
+
+    font-weight: $font-weight-bold;
+    text-decoration-thickness: 2px;
+
+    &:hover {
+      text-decoration-thickness: 4px;
+    }
+  }
+}

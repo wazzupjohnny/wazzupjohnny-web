@@ -1,3 +1,3 @@
-export { getArticle, getArticles } from './api/get-articles';
+export { getArticle, getArticles } from './api/getArticles';
 export type { Article, ArticlePreview } from './model/schema';
-export { ArticleList } from './ui/article-list';
+export { ArticleList } from './ui/ArticleList';
