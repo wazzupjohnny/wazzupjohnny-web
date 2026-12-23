@@ -4,7 +4,6 @@ import styles from './tab-bar-icon.module.css';
 const ICONS = {
   home: {
     shape: 'M5.5 9.7 12 4l6.5 5.7v8.8A1.5 1.5 0 0 1 17 20H7a1.5 1.5 0 0 1-1.5-1.5Z',
-    detail: 'M9.75 19.5v-4.25a2.25 2.25 0 0 1 4.5 0v4.25',
     outline: 'M2.75 12.1 12 4l9.25 8.1',
   },
   projects: {
@@ -23,7 +22,7 @@ const ICONS = {
       'M5.5 5h13A2.5 2.5 0 0 1 21 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5v-9A2.5 2.5 0 0 1 5.5 5Z',
     detail: 'm4 7.5 8 6 8-6',
   },
-} as const satisfies Record<string, { shape: string; detail: string; outline?: string }>;
+} as const satisfies Record<string, { shape: string; detail?: string; outline?: string }>;
 
 export type TabBarIconName = keyof typeof ICONS;
 
@@ -38,7 +37,7 @@ export function TabBarIcon({ name }: TabBarIconProps) {
     <svg className={styles.icon} viewBox="0 0 24 24" aria-hidden>
       {'outline' in icon && <path d={icon.outline} />}
       <path className={styles.shape} d={icon.shape} />
-      <path className={styles.detail} d={icon.detail} />
+      {'detail' in icon && <path className={styles.detail} d={icon.detail} />}
     </svg>
   );
 }
