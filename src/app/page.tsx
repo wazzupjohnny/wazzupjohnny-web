@@ -30,7 +30,7 @@ export default async function HomePage() {
 
   const stats = [
     { value: String(projects.length), label: 'Проекты в портфолио' },
-    { value: '3+', label: 'Годы во фронтенде' },
+    { value: '4+', label: 'Годы во фронтенде' },
     { value: String(articles.length), label: 'Статьи о фронтенде' },
     { value: '10', label: 'Хуки в моей npm-библиотеке' },
   ];
