@@ -105,5 +105,9 @@ test('в консоли сидит Астра', async ({ page }) => {
   await page.goto('/');
   await greeting;
 
-  expect(await page.evaluate('astra.help()')).toContain('astra.hire()');
+  const help = page.waitForEvent('console', (message) =>
+    message.text().includes('astra.hire()'),
+  );
+  await page.evaluate('astra.help()');
+  await help;
 });

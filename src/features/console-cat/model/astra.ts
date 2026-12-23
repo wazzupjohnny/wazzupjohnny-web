@@ -19,12 +19,21 @@ astra.speed()  узнать скорость
 astra.hire()   позвать Женю на работу
 `;
 
-/** Ответы возвращаем, а не логируем, иначе консоль допишет undefined */
-export function createAstra(openLink: (url: string) => void) {
+interface AstraOptions {
+  print: (text: string) => void;
+  openLink: (url: string) => void;
+}
+
+/** Команды всегда что-то возвращают, иначе консоль допишет undefined */
+export function createAstra({ print, openLink }: AstraOptions) {
   let pets = 0;
 
   return {
-    help: () => HELP,
+    help: () => {
+      // Возвращать список нельзя, консоль покажет \n вместо переносов
+      print(HELP);
+      return 'Мяу';
+    },
     pet: () => {
       pets += 1;
       return pets % PETS_LIMIT === 0 ? 'Хватит, иди работай' : 'Мррр';
