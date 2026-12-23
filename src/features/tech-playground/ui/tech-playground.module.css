@@ -1,0 +1,102 @@
+.pit {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: end;
+  gap: 0.625rem;
+  min-height: clamp(26rem, 60svh, 38rem);
+  padding: 1rem;
+  overflow: hidden;
+  border: 3px solid var(--color-ink);
+  border-radius: calc(var(--radius-surface) * 1.6);
+}
+
+.pit[data-active] {
+  position: relative;
+  display: block;
+  padding: 0;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 2em;
+  padding-inline: 0.8em;
+  border-radius: var(--radius-control);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-heading);
+  font-size: var(--size);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pit[data-active] .pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.pit[data-active] .pill:active {
+  z-index: 1;
+  cursor: grabbing;
+}
+
+.pill:nth-child(4n + 2) {
+  background: var(--color-blue);
+}
+
+.pill:nth-child(4n + 3) {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.pill:nth-child(4n) {
+  background: var(--color-rust);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.control {
+  min-height: 3rem;
+  padding-inline: 1.5rem;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-control);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* На тачскрине :hover залипает после нажатия. */
+@media (hover: hover) {
+  .control:hover {
+    background: var(--color-ink);
+    color: var(--color-yellow);
+  }
+}
+
+/* Плашки мельче, чтобы в узкой «яме» осталось место для игры. */
+@media (max-width: 45rem) {
+  .pill {
+    font-size: max(0.8125rem, var(--size) * 0.6);
+  }
+
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .control {
+    padding-inline: 0.5rem;
+  }
+}

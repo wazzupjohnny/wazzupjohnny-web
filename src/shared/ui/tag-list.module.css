@@ -1,0 +1,12 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+}
+
+.list li {
+  padding: 0.1875rem 0.75rem;
+  border: 1px solid currentcolor;
+  border-radius: var(--radius-control);
+}

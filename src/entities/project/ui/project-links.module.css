@@ -1,0 +1,18 @@
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: start;
+  gap: 0 1.25rem;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+}
+
+.links a:hover {
+  text-decoration-thickness: 4px;
+}

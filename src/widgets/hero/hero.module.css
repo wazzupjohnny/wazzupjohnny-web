@@ -1,0 +1,124 @@
+.hero {
+  position: relative;
+  display: grid;
+  min-height: min(56rem, calc(100svh - var(--header-height)));
+  overflow: hidden;
+  background: var(--color-yellow);
+}
+
+/* Строка едет за головой, а имя стоит перед ней: так появляется глубина. */
+.ticker {
+  --marquee-duration: 60s;
+
+  position: absolute;
+  inset: -0.15em 0 auto;
+  color: var(--color-paper);
+  font-family: var(--font-heading);
+  font-size: clamp(6rem, 17vw, 16rem);
+  line-height: 1.6;
+}
+
+/* Снимок обрезан слева и сверху, поэтому прижат к краям экрана. */
+.portrait {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(26rem, 45vw, 46rem);
+  max-width: none;
+  height: auto;
+  animation: enter 1s var(--ease-out) both;
+}
+
+.content {
+  position: relative;
+  display: grid;
+  align-content: end;
+  justify-items: start;
+  padding-block: 16rem clamp(2.5rem, 6vh, 5rem);
+}
+
+.content > * {
+  margin-left: 43%;
+  animation: rise 0.9s var(--ease-out) both;
+}
+
+.title {
+  font-size: var(--font-size-display);
+  line-height: 1;
+  animation-delay: 0.15s;
+}
+
+.title span {
+  display: block;
+}
+
+.lead {
+  max-width: 36ch;
+  margin-block: 1.75rem;
+  font-size: var(--font-size-lead);
+  line-height: 1.45;
+  animation-delay: 0.3s;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  animation-delay: 0.45s;
+}
+
+@keyframes enter {
+  from {
+    transform: translateX(-30%) rotate(-6deg);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(3rem);
+  }
+}
+
+@media (max-width: 56rem) {
+  .hero {
+    min-height: 0;
+  }
+
+  .portrait {
+    width: 88vw;
+  }
+
+  .ticker {
+    font-size: 34vw;
+  }
+
+  .content {
+    margin-top: 112vw;
+    padding-block: 2rem 3rem;
+    background: var(--color-yellow);
+  }
+
+  .content > * {
+    margin-left: 0;
+  }
+
+  .title {
+    margin-top: -4.5rem;
+    font-size: clamp(2.75rem, 14.5vw, 6rem);
+  }
+
+  .title span {
+    width: fit-content;
+    padding: 0.05em 0.2em 0.12em;
+    background: var(--color-ink);
+    color: var(--color-yellow);
+  }
+}
+
+@media (max-width: 45rem) {
+  .actions {
+    display: grid;
+    width: 100%;
+  }
+}

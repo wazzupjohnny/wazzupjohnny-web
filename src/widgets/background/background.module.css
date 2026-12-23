@@ -1,0 +1,38 @@
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 3rem clamp(2rem, 7vw, 7rem);
+}
+
+.heading {
+  margin-bottom: 1.25rem;
+  font-size: 1.5rem;
+}
+
+.group {
+  padding-block: 1rem;
+  border-top: 2px solid var(--color-ink);
+}
+
+.group dt {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+.group dd {
+  font-size: 1.125rem;
+}
+
+.group li + li {
+  margin-top: 0.375rem;
+}
+
+.group a {
+  color: var(--color-link);
+}
+
+@media (max-width: 56rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

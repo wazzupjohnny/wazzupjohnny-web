@@ -1,0 +1,61 @@
+.markdown {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.markdown > * + * {
+  margin-top: 1.25em;
+}
+
+.markdown h2 {
+  margin-top: 2.25em;
+  font-size: 1.625rem;
+}
+
+.markdown h3 {
+  margin-top: 1.75em;
+  font-size: 1.25rem;
+}
+
+.markdown :is(ul, ol) {
+  padding-left: 1.375rem;
+  list-style: revert;
+}
+
+.markdown li + li {
+  margin-top: 0.5em;
+}
+
+.markdown a {
+  color: var(--color-link);
+}
+
+.markdown blockquote {
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-surface);
+  background: var(--color-yellow);
+}
+
+.markdown blockquote a {
+  color: inherit;
+  font-weight: 600;
+}
+
+.markdown code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+.markdown :not(pre) > code {
+  padding: 0.125em 0.375em;
+  border-radius: 0.25rem;
+  background: var(--color-surface);
+  overflow-wrap: anywhere;
+}
+
+.markdown pre {
+  padding: 1.25rem;
+  overflow-x: auto;
+  border-radius: var(--radius-surface);
+  line-height: 1.6;
+}

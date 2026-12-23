@@ -1,0 +1,30 @@
+.stats {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.item {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.value {
+  color: var(--color-yellow);
+  font-family: var(--font-heading);
+  font-size: clamp(2.75rem, 7vw, 6rem);
+  line-height: 1.1;
+}
+
+@media (max-width: 45rem) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

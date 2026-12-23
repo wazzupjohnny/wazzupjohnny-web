@@ -1,0 +1,22 @@
+.marquee {
+  display: flex;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.track {
+  display: flex;
+  flex: none;
+  animation: slide var(--marquee-duration, 40s) linear infinite;
+}
+
+.item {
+  flex: none;
+  padding-right: 0.5em;
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-100%);
+  }
+}
