@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Dela_Gothic_One, Golos_Text, JetBrains_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
 
+import { ConsoleCat } from '@/features/console-cat';
 import { AUTHOR, SITE } from '@/shared/config';
 import { SiteFooter } from '@/widgets/site-footer';
 import { SiteHeader } from '@/widgets/site-header';
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           <main>{children}</main>
           <SiteFooter />
         </StoreProvider>
+        <ConsoleCat />
       </body>
     </html>
   );

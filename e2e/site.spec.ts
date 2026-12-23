@@ -97,3 +97,13 @@ test('каталог работает, когда API недоступен', asy
 
   await expect(page.getByRole('article').first()).toBeVisible();
 });
+
+test('в консоли сидит Астра', async ({ page }) => {
+  const greeting = page.waitForEvent('console', (message) =>
+    message.text().includes('astra.help()'),
+  );
+  await page.goto('/');
+  await greeting;
+
+  expect(await page.evaluate('astra.help()')).toContain('astra.hire()');
+});
