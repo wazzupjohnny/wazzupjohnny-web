@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  // Сайт размещён на GitHub Pages: каждая страница — готовый HTML.
+  // Сайт лежит на GitHub Pages, поэтому нужна статика
   output: 'export',
   trailingSlash: true,
   images: { unoptimized: true },

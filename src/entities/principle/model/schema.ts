@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 import { ROUTES } from '@/shared/config';
 
-/** Ссылка ведёт на статью или внешний пример. Если статья скрыта, ссылки нет. */
+/** Ссылка на статью или на внешний сайт */
 const principleSchema = z
   .object({
     title: z.string(),

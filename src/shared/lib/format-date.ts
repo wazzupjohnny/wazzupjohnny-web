@@ -5,7 +5,7 @@ const dateFormatter = new Intl.DateTimeFormat('ru-RU', {
   timeZone: 'UTC',
 });
 
-/** Форматирует дату вида `2025-03-20` без сдвига на часовой пояс. */
+/** UTC, чтобы дата не съезжала на день */
 export function formatDate(isoDate: string): string {
   return dateFormatter.format(new Date(isoDate));
 }

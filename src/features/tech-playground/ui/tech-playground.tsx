@@ -9,7 +9,7 @@ import styles from './tech-playground.module.css';
 
 const PILL_SIZE_REM = { min: 0.9375, max: 2.5 } as const;
 
-/** Корень сглаживает разрыв между React в десятках проектов и редкими технологиями. */
+/** Корень, чтобы React не был в десять раз больше остальных */
 const getPillSize = (projectCount: number, maxCount: number) => {
   const { min, max } = PILL_SIZE_REM;
   return min + (max - min) * Math.sqrt(projectCount / maxCount);

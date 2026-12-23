@@ -8,10 +8,7 @@ import { selectProjectFilter } from './project-filter-slice';
 
 const SEARCH_DEBOUNCE_MS = 200;
 
-/**
- * Страница открывается с проектами, собранными в HTML, а RTK Query подменяет их
- * свежими. Если API недоступен, каталог продолжает работать на исходных данных.
- */
+/** Сначала показываем проекты из сборки, потом обновляем их из API */
 export function useProjectCatalog(initialProjects: readonly Project[]) {
   const { data: projects = initialProjects } = useGetProjectsQuery();
   const { query, technologies } = useSelector(selectProjectFilter);

@@ -30,7 +30,7 @@
   text-decoration: none;
 }
 
-/* Вся строка кликабельна, но в разметке ссылка одна. */
+/* Кликается вся строка */
 .link::after {
   position: absolute;
   inset: 0;

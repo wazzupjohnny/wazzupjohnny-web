@@ -5,7 +5,6 @@ export interface ProjectFilter {
   technologies: readonly string[];
 }
 
-/** Оставляет проекты, где есть все выбранные технологии и совпадает текст запроса. */
 export function filterProjects(
   projects: readonly Project[],
   { query, technologies }: ProjectFilter,

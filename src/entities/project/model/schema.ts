@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-/** API отдаёт пустую строку, когда ссылки нет. */
+/** Если ссылки нет, приходит пустая строка */
 const optionalUrl = z.union([z.url(), z.literal('').transform(() => null)]);
 
 export const projectSchema = z.object({

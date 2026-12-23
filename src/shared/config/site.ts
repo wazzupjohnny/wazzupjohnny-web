@@ -20,7 +20,7 @@ export const SOCIAL_LINKS = {
   telegramChannel: 'https://t.me/wazzupjohnny_channel',
 } as const;
 
-/** Общий список для подвала и страницы контактов. */
+/** Для футера и страницы контактов */
 export const CONTACT_LINKS = [
   { label: 'Telegram', handle: '@wazzupjohnny', href: SOCIAL_LINKS.telegram },
   { label: 'GitHub', handle: 'eugenepokalyuk', href: SOCIAL_LINKS.github },

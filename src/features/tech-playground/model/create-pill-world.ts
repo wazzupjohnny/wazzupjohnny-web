@@ -8,7 +8,7 @@ const DRAG_STIFFNESS = 0.12;
 const MAX_FRAME_MS = 1000 / 30;
 const SHUFFLE_SPEED = { x: 24, y: 22, spin: 0.25 } as const;
 
-/** Случайное число от -1 до 1. */
+/** От -1 до 1 */
 const randomSigned = () => Math.random() * 2 - 1;
 
 const clamp = (value: number, max: number) => Math.min(Math.max(value, 0), max);
@@ -20,10 +20,7 @@ export interface PillWorld {
   destroy: () => void;
 }
 
-/**
- * Превращает HTML-плашки в физические тела. Matter.js считает движение, а рисует
- * по-прежнему браузер: текст остаётся чётким, выделяемым и доступным.
- */
+/** Matter.js считает движение, а плашки остаются обычным HTML */
 export function createPillWorld(container: HTMLElement, pills: HTMLElement[]): PillWorld {
   const { clientWidth: width, clientHeight: height } = container;
   const engine = Matter.Engine.create({ enableSleeping: true });
@@ -74,7 +71,7 @@ export function createPillWorld(container: HTMLElement, pills: HTMLElement[]): P
     createWall(width + WALL_THICKNESS / 2, 0, WALL_THICKNESS, height * 6),
   ]);
 
-  /** Точка захвата не выходит за рамку, поэтому плашку нельзя утащить сквозь стену. */
+  /** Не даём утащить плашку за рамку */
   const toLocalPoint = ({ clientX, clientY }: PointerEvent) => {
     const { left, top } = container.getBoundingClientRect();
     return {
@@ -131,7 +128,7 @@ export function createPillWorld(container: HTMLElement, pills: HTMLElement[]): P
     Matter.Engine.update(engine, Math.min(elapsed, MAX_FRAME_MS));
 
     for (const { pill, body, offsetWidth, offsetHeight } of bodies) {
-      // Плашка влетает сверху, а как только оказалась внутри, потолок для неё закрывается.
+      // Плашка залетела внутрь, закрываем потолок
       if (body.bounds.min.y >= 0) body.collisionFilter.mask = COLLIDE_WITH_ALL;
 
       const x = body.position.x - offsetWidth / 2;

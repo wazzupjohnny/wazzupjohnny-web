@@ -6,7 +6,7 @@ import remarkGfm from 'remark-gfm';
 import styles from './markdown.module.css';
 
 const shikiOptions: RehypeShikiOptions = {
-  // Блоки без языка тоже получают tabindex и прокручиваются с клавиатуры.
+  // Чтобы код без языка тоже прокручивался с клавиатуры
   defaultLanguage: 'text',
   theme: 'github-dark-default',
   fallbackLanguage: 'text',
@@ -16,7 +16,7 @@ interface MarkdownProps {
   children: string;
 }
 
-/** Рендерит Markdown на сборке: подсветка кода не попадает в клиентский бандл. */
+/** Рендерится при сборке */
 export function Markdown({ children }: MarkdownProps) {
   return (
     <div className={styles.markdown}>

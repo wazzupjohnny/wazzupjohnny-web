@@ -8,7 +8,7 @@ import styles from './article-list.module.css';
 
 interface ArticleListProps {
   articles: readonly ArticlePreview[];
-  /** Уровень заголовков зависит от места: на своей странице это h2, внутри секции h3. */
+  /** h2 на странице статей, h3 на главной */
   headingLevel?: 'h2' | 'h3';
 }
 

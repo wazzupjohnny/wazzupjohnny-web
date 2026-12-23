@@ -28,7 +28,7 @@ export function CopyButton({ value, label }: CopyButtonProps) {
         </g>
         <path className={styles.check} d="m5 12.5 4.5 4.5L19 7.5" pathLength={1} />
       </svg>
-      {/* Обе подписи лежат в одной ячейке: ширину задаёт длинная, и кнопка не прыгает. */}
+      {/* Обе подписи в одной ячейке, чтобы кнопка не прыгала */}
       <span className={styles.labels} aria-live="polite">
         <span className={styles.idle}>{label}</span>
         <span className={styles.done}>{COPIED_LABEL}</span>

@@ -5,7 +5,7 @@ export interface TechnologyUsage {
   projectCount: number;
 }
 
-/** Технологии, которые встречаются не реже `minUsage` раз, от частых к редким. */
+/** Частые технологии идут первыми */
 export function getPopularTechnologies(
   projects: readonly Project[],
   minUsage: number,

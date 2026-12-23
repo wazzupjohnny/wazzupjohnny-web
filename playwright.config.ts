@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 const BASE_URL = 'http://localhost:4173';
 
-/** Проверяет готовую сборку из out/, поэтому перед запуском нужен `npm run build`. */
+/** Перед запуском нужен npm run build */
 export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,

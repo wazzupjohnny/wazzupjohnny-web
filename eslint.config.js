@@ -3,10 +3,10 @@ import nextTypescript from 'eslint-config-next/typescript';
 import prettier from 'eslint-config-prettier/flat';
 import { defineConfig, globalIgnores } from 'eslint/config';
 
-/** Слои Feature-Sliced Design от верхнего к нижнему. */
+/** Слои FSD сверху вниз */
 const LAYERS = ['app', 'widgets', 'features', 'entities', 'shared'];
 
-/** Слой может импортировать только слои ниже, а срезы — только через их index. */
+/** Импортировать можно только из слоёв ниже и только через index */
 const layerBoundaries = LAYERS.map((layer, index) => ({
   files: [`src/${layer}/**/*.{ts,tsx}`],
   rules: {

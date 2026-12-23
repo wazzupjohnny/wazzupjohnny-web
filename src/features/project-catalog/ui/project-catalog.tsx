@@ -18,7 +18,7 @@ import {
 import { useProjectCatalog } from '../model/use-project-catalog';
 import styles from './project-catalog.module.css';
 
-/** Технологии из одного-двух проектов только засоряли бы фильтр. */
+/** Редкие технологии в фильтр не берём */
 const MIN_TECHNOLOGY_USAGE = 3;
 const PROJECT_FORMS = { one: 'проект', few: 'проекта', many: 'проектов' };
 

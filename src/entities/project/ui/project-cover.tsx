@@ -9,7 +9,7 @@ interface ProjectCoverProps {
   className?: string | undefined;
 }
 
-/** Обложка декоративная: название проекта всегда стоит рядом. */
+/** alt пустой, потому что название проекта есть рядом */
 export function ProjectCover({ url, className }: ProjectCoverProps) {
   return <Image className={className} src={url} alt="" {...COVER_SIZE} />;
 }

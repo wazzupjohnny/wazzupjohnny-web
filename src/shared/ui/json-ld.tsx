@@ -2,7 +2,7 @@ interface JsonLdProps {
   data: Record<string, unknown>;
 }
 
-/** Структурированные данные для поисковиков. `<` экранируется, чтобы текст не закрыл тег. */
+/** Данные для поисковиков */
 export function JsonLd({ data }: JsonLdProps) {
   const json = JSON.stringify({ '@context': 'https://schema.org', ...data });
 

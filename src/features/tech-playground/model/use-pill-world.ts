@@ -5,10 +5,7 @@ import type { PillWorld } from './create-pill-world';
 
 const RESIZE_DEBOUNCE_MS = 200;
 
-/**
- * Запускает физику, когда блок впервые появился на экране, и ставит на паузу, когда
- * он скрылся. Matter.js загружается только в этот момент.
- */
+/** Физика работает, только пока блок на экране */
 export function usePillWorld() {
   const containerRef = useRef<HTMLUListElement>(null);
   const worldRef = useRef<PillWorld | null>(null);

@@ -77,7 +77,7 @@
   cursor: pointer;
 }
 
-/* На тачскрине :hover залипает после нажатия. */
+/* На телефоне :hover залипает после нажатия */
 @media (hover: hover) {
   .control:hover {
     background: var(--color-ink);
@@ -85,7 +85,7 @@
   }
 }
 
-/* Плашки мельче, чтобы в узкой «яме» осталось место для игры. */
+/* На телефоне плашки поменьше */
 @media (max-width: 45rem) {
   .pill {
     font-size: max(0.8125rem, var(--size) * 0.6);

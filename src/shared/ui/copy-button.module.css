@@ -51,7 +51,7 @@
     transform 0.3s var(--ease-out);
 }
 
-/* Галочка рисуется штрихом: pathLength делает длину линии равной единице. */
+/* Анимация галочки */
 .check {
   opacity: 0;
   stroke-dasharray: 1;
