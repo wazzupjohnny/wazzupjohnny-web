@@ -51,7 +51,7 @@
   color: var(--color-link);
 }
 
-/* Полоса прочтения на чистом CSS. Где scroll-таймлайнов нет, её просто не видно. */
+/* Полоса прочтения */
 .progress {
   position: fixed;
   inset: 0 0 auto;
@@ -60,6 +60,13 @@
   background: var(--color-yellow);
   transform: scaleX(0);
   transform-origin: left;
+}
+
+/* На телефоне нет шапки, жёлтую полосу на белом не видно */
+@media (max-width: 45rem) {
+  .progress {
+    background: var(--color-ink);
+  }
 }
 
 @supports (animation-timeline: scroll()) {

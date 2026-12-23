@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { AUTHOR, SITE } from '@/shared/config';
 import { SiteFooter } from '@/widgets/site-footer';
 import { SiteHeader } from '@/widgets/site-header';
+import { TabBar } from '@/widgets/tab-bar';
 
 import { StoreProvider } from './_providers/store-provider';
 import './globals.css';
@@ -37,7 +38,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#15161a',
+  // Нужно для отступов на iPhone с чёлкой
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(max-width: 45rem)', color: '#ffd72b' },
+    { media: '(min-width: 45.0625rem)', color: '#15161a' },
+  ],
 };
 
 interface RootLayoutProps {
@@ -54,6 +60,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       <body>
         <StoreProvider>
           <SiteHeader />
+          <TabBar />
           <main>{children}</main>
           <SiteFooter />
         </StoreProvider>

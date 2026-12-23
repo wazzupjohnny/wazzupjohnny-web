@@ -18,7 +18,7 @@ const MARQUEE_ITEMS = [
 ];
 
 export function SiteFooter() {
-  // На странице контактов те же данные уже в основном блоке.
+  // На странице контактов всё это уже есть
   const hasContacts = usePathname() !== ROUTES.contacts;
 
   return (

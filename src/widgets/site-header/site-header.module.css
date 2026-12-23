@@ -54,17 +54,14 @@
 }
 
 .links a:hover,
-.links a[aria-current='page'] {
+.links a[aria-current] {
   background: var(--color-yellow);
   color: var(--color-ink);
 }
 
+/* На телефоне вместо шапки таббар */
 @media (max-width: 45rem) {
-  .name {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+  .header {
+    display: none;
   }
 }

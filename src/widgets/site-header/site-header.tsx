@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 import { AUTHOR, ROUTES } from '@/shared/config';
+import { getAriaCurrent } from '@/shared/lib';
 import { Container } from '@/shared/ui';
 
 import styles from './site-header.module.css';
@@ -37,7 +38,7 @@ export function SiteHeader() {
           <ul className={styles.links}>
             {NAVIGATION.map(({ label, href }) => (
               <li key={href}>
-                <Link href={href} aria-current={pathname === href ? 'page' : undefined}>
+                <Link href={href} aria-current={getAriaCurrent(pathname, href)}>
                   {label}
                 </Link>
               </li>

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-/** Адреса берём из собранной карты сайта: новая статья из админки проверится сама. */
+/** Берём адреса из карты сайта, чтобы новые статьи тоже проверялись */
 const sitemap = readFileSync('out/sitemap.xml', 'utf8');
 const PUBLIC_URLS = [...sitemap.matchAll(/<loc>(.+?)<\/loc>/g)].map(
   ([, url = '']) => new URL(url).pathname,
@@ -39,6 +39,19 @@ test('неизвестный адрес отдаёт страницу 404', asyn
 
   expect(response?.status()).toBe(404);
   await expect(page.getByRole('heading', { name: 'Страница не найдена' })).toBeVisible();
+});
+
+test('навигация: на телефоне таббар, на десктопе шапка', async ({ page, isMobile }) => {
+  await page.goto('/');
+  const navigation = page.getByRole('navigation', { name: 'Основная навигация' });
+  const articlesLink = navigation.getByRole('link', { name: 'Статьи' });
+
+  await expect(navigation).toHaveCount(1);
+  await expect(page.getByRole('banner')).toBeVisible({ visible: !isMobile });
+
+  await articlesLink.click();
+  await expect(page).toHaveURL('/articles/');
+  await expect(articlesLink).toHaveAttribute('aria-current', 'page');
 });
 
 test('плашки стека можно подбросить', async ({ page }) => {

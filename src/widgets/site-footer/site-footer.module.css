@@ -18,11 +18,11 @@
 
 .inner {
   position: relative;
-  padding-block: clamp(3.5rem, 8vw, 7rem) 2.5rem;
+  padding-block: clamp(3.5rem, 8vw, 7rem) calc(2.5rem + var(--tab-bar-clearance));
 }
 
 .compact {
-  padding-block: 2.5rem;
+  padding-block: 2.5rem calc(2.5rem + var(--tab-bar-clearance));
 }
 
 .compact .source {
