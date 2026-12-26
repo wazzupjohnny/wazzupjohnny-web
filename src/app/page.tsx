@@ -4,6 +4,7 @@ import { getArticles } from '@/entities/article';
 import { getHobbies } from '@/entities/hobby';
 import { getPrinciples } from '@/entities/principle';
 import { getPopularTechnologies, getProjects } from '@/entities/project';
+import { getResume } from '@/entities/resume';
 import { TechPlayground } from '@/features/tech-playground';
 import { AUTHOR, ROUTES, SITE, SOCIAL_LINKS } from '@/shared/config';
 import { JsonLd, Section } from '@/shared/ui';
@@ -13,6 +14,7 @@ import { Hero } from '@/widgets/Hero';
 import { LatestArticles } from '@/widgets/LatestArticles';
 import { OffScreen } from '@/widgets/OffScreen';
 import { Principles } from '@/widgets/Principles';
+import { Resume } from '@/widgets/Resume';
 import { Stats } from '@/widgets/Stats';
 
 /** Сколько раз технология должна встретиться, чтобы попасть в песочницу */
@@ -21,11 +23,12 @@ const MIN_TECHNOLOGY_USAGE = 2;
 export const metadata: Metadata = { alternates: { canonical: ROUTES.home } };
 
 export default async function HomePage() {
-  const [projects, articles, principles, hobbies] = await Promise.all([
+  const [projects, articles, principles, hobbies, resume] = await Promise.all([
     getProjects(),
     getArticles(),
     getPrinciples(),
     getHobbies(),
+    getResume(),
   ]);
 
   const stats = [
@@ -61,6 +64,7 @@ export default async function HomePage() {
       <LatestArticles articles={articles} />
       {principles.length > 0 && <Principles principles={principles} />}
       <Background />
+      {resume && <Resume resume={resume} />}
       {hobbies.length > 0 && <OffScreen hobbies={hobbies} />}
     </>
   );

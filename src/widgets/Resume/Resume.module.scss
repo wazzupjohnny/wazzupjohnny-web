@@ -1,0 +1,8 @@
+@use '@/shared/styles' as *;
+
+.download {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
